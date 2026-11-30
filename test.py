@@ -147,55 +147,54 @@ def main():
         i = 1
 
 #amound of mines and frame
-        if True:
-            print("S = 3:3, M = 5:5, L= 10:10")
-            frame = input("Set the frame size: S/M/L\n")
-            mineNmr = digit_check(input("Ampint of mines"))
-            x = frame_size[frame]; y = frame_size[frame]
-#           totalSize = x * y
-            mines = make_mines(mineNmr, x, y)
-            print("To end game type: end")
+        print("S = 3:3, M = 5:5, L= 10:10")
+        frame = input("Set the frame size: S/M/L\n")
+        mineNmr = digit_check(input("Ampint of mines"))
+        x = frame_size[frame]; y = frame_size[frame]
+#        totalSize = x * y
+        mines = make_mines(mineNmr, x, y)
+        print("To end game type: end")
         
 #creates field        
-            while lineCounter <= y:
-                if carCounter >= x:
-                    carCounter = 0
-                    lineCounter = lineCounter + 1
-                BIGlist.append("0")
-                carCounter = carCounter + 1
-                #print(carCounter)
-        while "0" in BIGlist:
-            lineCounter = 0
-            while lineCounter <= y:
-                print(BIGlist[x * lineCounter: x + (x * lineCounter)])
-                lineCounter += 1  
-            #print(BIGlist)
+        while lineCounter <= y:
+            if carCounter >= x:
+                carCounter = 0
+                lineCounter = lineCounter + 1
+            BIGlist.append("0")
+            carCounter = carCounter + 1
+            #print(carCounter)
+    while "0" in BIGlist:
+        lineCounter = 0
+        while lineCounter <= y:
+            print(BIGlist[x * lineCounter: x + (x * lineCounter)])
+            lineCounter += 1  
+        #print(BIGlist)
             
-            while True:
-                guess = input("Guess a coordinate x y: ")
-                if guess_validation(guess):
-                    break
+        while True:
+            guess = input("Guess a coordinate x y: ")
+            if guess_validation(guess):
+                break
 
 #guessing and stuff
-            guessX, guessY = guess.split(" ")
-            trueGuess = (int(guessX) - 1) + (int(guessY) - 1) * x
+        guessX, guessY = guess.split(" ")
+        trueGuess = (int(guessX) - 1) + (int(guessY) - 1) * x
 
-            if trueGuess < 0 or trueGuess >= len(BIGlist):
-                print("this isnt in the frame")
+        if trueGuess < 0 or trueGuess >= len(BIGlist):
+            print("this isnt in the frame")
+        else:
+            if trueGuess in mines:
+                restart = input("You exploded do wish to play again?\n yes/no/shop\n")
+                if restart == "no":
+                    playing = False
+                    break
+
             else:
-                if trueGuess in mines:
-                    restart = input("You exploded do wish to play again?\n yes/no/shop\n")
-                    if restart == "no":
-                        playing = False
-                        break
+                print("you live")
+                BIGlist[trueGuess] = "~"
 
-                else:
-                    print("you live")
-                    BIGlist[trueGuess] = "~"
-
-            if guess == "end":
-                playing = False
-                break
+        if guess == "end":
+            playing = False
+            break
 
     if "0" not in BIGlist or restart == "shop":
        # cashDollerMoney = cashDollerMoney +(mineNmr*5)

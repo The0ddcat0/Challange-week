@@ -1,6 +1,116 @@
 import random
+from player import Player
+import json
+class kids:
+    def __init__(self,name,geneology,gender,rarity,age=0) -> float:
+        self.name=name; self.genes=geneology;self.rarity=rarity, self.age=age; self.gender=gender
+    def sellingTheKidsForGamblingDebts(self,cash):
+        sellingTheKids=input("do you wanna sell any kids Y/N")
+        if sellingTheKids=="Y":
+            for i in pedegry.keys():
+                ForGamblingDebts=input(f"do you want to sell {self.name} Y/N")
+            if ForGamblingDebts=="Y":
+                pedegry.pop(i)
+                return cashDollerMoney+babyPrices
+def timePassesEverSlowly():
+    global pregoLength,pedegry
+    for i in pregoLength:
+        pregoLength[i] += 1
+    for i in pedegry:
+        pedegry[i] += 1
+        if pedegry[i].values() % 12 == 0:
+            print (f"your child {pedegry[i].keys()} turned {pedegry[i].keys()/12} years old today but you missed their birthday because you were sweeping mines.good job, keep going")
 
-def shop():
+
+class Olympus:
+    #this is mostly for logging actions and children
+    def __init__(self):
+        pass
+    class Hades:
+        #logs your and your childrens death
+        def __init__(self):
+            self.hadesFileTXT=open("hades.txt","a")
+    class Dionisus:
+        #logs gambling and gambling related actions
+        def __init__(self):
+            self.dionisusFileJson=open("dionisus.txt","a")
+    class Hera:
+        #defines a hera json for storing family members in the hera.json file (hera is goddess of oa family)
+        def __init__(self,player: str):
+            self.heraFileJson=open(f"hera{player}.json","a")
+            self.heraLoad=json.load(self.heraFileJson)
+
+        def newChild(self,child):
+            newchild={child.name:(child.genes,child.gender,child.rarity)}
+            json.dump(newchild,self.heraFileJson,indent=4)
+            return {child.name:child.age}
+        
+        def callChild(self,childname, childAge):
+            #child age is pulled from a dict 
+            childinfo=self.heraLoad[childname]
+            return kids(childname,genes,childAge)
+
+
+
+
+class wifes:
+    def __init__(self):
+        self.genes={}
+        self.pregnant=False
+        self.fidelity=random.randint(16-25)
+        for i in range(0,25):
+            newgen=chr(65+i)
+            allel1=random.randint(1,2)
+            allel2=random.randint(1,2)
+            if allel1 == 1 and allel2==1:
+                self.genes[newgen]=newgen
+            elif allel1 ==1 and allel2 == 2:
+                self.genes[newgen]=newgen.lower()
+            elif allel1 == 2 and allel2 == 1:
+                self.genes[newgen.lower()]=newgen
+            else:
+                self.genes[newgen.lower()]=newgen.lower()
+        self.children={}
+    def givingbirth():
+    
+        childrarity=random.randint(1,100)
+        if childrarity==1:
+            childrarity="legendary"
+            if random.randint(1,100)==1:
+                childrarity="mythic"
+        elif childrarity<6:
+            childrarity="epic"
+        elif childrarity<21:
+            childrarity="rare"
+        elif childrarity<46:
+            childrarity="uncommon"
+        else:
+            childrarity="common"
+        gender=random.randint(1,11)
+        if gender < 5:
+            gender = "male"
+        elif gender < 10:
+            gender = "female"
+        else:
+            gender = "intersex"
+            name = input(f"name your {gender} child \n it is {childrarity}")
+
+            Olympus.Hera.newChild(kids(name,))
+        
+
+
+def gettingYourWifePregnant():
+    global wife,pregnant
+    if wife > 0 and pregnant != wife :
+        i=0
+        while i <= wife - pregnant:
+            if random.randint(1,5) == 1:
+                pregnant += 1
+                pregnant[pregnant] = 1
+
+
+
+def shop(cash):
     global cashDollerMoney
     global mineNmr
     global amountOfBombsPurchased
@@ -16,7 +126,7 @@ def shop():
     \       /|  | |  |  '  '-'  '|  |      
     `-----' `--' `--'   `-----' `--'      
         """)
-    print(f" you have {cashDollerMoney} silly linguini dollars")
+    print(f" you have {cash} silly linguini dollars")
     shop1 = random.randint(0, len(allItems) - 1)
     shop2 = random.randint(0, len(allItems) - 1)
     shop3 = random.randint(0, len(allItems) - 1)
@@ -31,17 +141,17 @@ def shop():
     while done == "N" or done == "n":
         purchase= input()
         if purchase == "1" and oos1:
-            cashDollerMoney = cashDollerMoney - itemPrice[shop1]
+            cash = cash - itemPrice[shop1]
             items = items + allItems[shop1]
             oos1
         if purchase == "2" and oos2:
-            cashDollerMoney = cashDollerMoney - itemPrice[shop2]
+            cash = cash - itemPrice[shop2]
             items=items+allItems[shop2]
         if purchase == "3" and oos3:
-            cashDollerMoney = cashDollerMoney - itemPrice[shop3]
+            cash = cash - itemPrice[shop3]
             items = items + allItems[shop3]
         if purchase == "4":
-            cashDollerMoney = cashDollerMoney - 100
+            cash = cash - 100
             mineNmr = mineNmr + 1
             amountOfBombsPurchased = amountOfBombsPurchased + 1
         done = input("are you done shoping: Y or N")
@@ -52,8 +162,8 @@ def coordinates(a):
     print("Invalid input")
     return False
 
-def organtrade():
-    global cashDollerMoney,organs
+def organtrade(organs):
+    cashDollerMoney
     if cashDollerMoney<0:
         print("uh oh you defaulted")    
     i=0
@@ -78,38 +188,7 @@ def mortis():
                 oldestChildAge = list(pedegry.values())[i]
         print (f"you are now {oldestChild} you are {oldestChildAge/12} and have all your organs and inhearited {cashDollerMoney} sl$")
 
-def timePassesEverSlowly():
-    global pregoLength,pedegry
-    for i in pregoLength:
-        pregoLength[i] += 1
-    for i in pedegry:
-        pedegry[i] += 1
-        if pedegry[i].values() % 12 == 0:
-            print (f"your child {pedegry[i].keys()} turned {pedegry[i].keys()/12} years old today but you missed their birthday because you were sweeping mines.good job, keep going")
 
-def givingbirth():
-    global pregoLenght,pedegry
-    if 9 in pregoLength.values:
-        gender=random.randint(1,11)
-        if gender < 5:
-            gender = "male"
-        elif gender < 10:
-            gender = "female"
-        else:
-            gender = "intersex"
-        name = input(f"name your {gender} child")
-        pedegry[name] = 0
-
-def gettingYourWifePregnant():
-    global wife,pregnant
-    if wife > 0 and pregnant != wife :
-        i=0
-        while i <= wife - pregnant:
-            if random.randint(1,5) == 1:
-                pregnant += 1
-                pregnant[pregnant] = 1
-
-def sellingTheKidsForGamblingDebts():
     global pedegry, cashDollerMoney
     if len(pedegry) > 0:
         sellingTheKids=input("do you wanna sell any kids Y/N")
@@ -151,16 +230,16 @@ cashDollerMoney = 0
 bigCLICKS = 1
 bigClickSize = 2
 
-organs = {"a pint of blood":297.46,"a second pint of blood":297.46,"a third pint of blood":297.46,"a forth pint of blood":297.46,"a fifth pint of blood":297.46,"a sixth pint of blood":297.46,"a seventh pint of blood":297.46,"a eighth pint of blood":297.46,"a nineth pint of blood":297.46," your last pint of blood":297.46," your ligaments":4758.62,"your bones":4758.62,"64,516 dm of your skin":7932.33,"most of your skin":7932.33,"the last of your skin":7932.33,"your left cornea":19830.83,"your right cornea":19830.83,"your liver":56195.62,"left kidney":138815.77,"your right kidney":138815.77,"your left lung":272343.33,"your right lung":272343.33,"your heart":562340.87}
-
 def main():
     playing=True
     while playing:
+        childrenAges={}
         BIGlist = []
         mines = []
         carCounter = 1
         lineCounter = 1
         mineNmr = 3
+        organs = {"a pint of blood":297.46,"a second pint of blood":297.46,"a third pint of blood":297.46,"a forth pint of blood":297.46,"a fifth pint of blood":297.46,"a sixth pint of blood":297.46,"a seventh pint of blood":297.46,"a eighth pint of blood":297.46,"a nineth pint of blood":297.46," your last pint of blood":297.46," your ligaments":4758.62,"your bones":4758.62,"64,516 dm of your skin":7932.33,"most of your skin":7932.33,"the last of your skin":7932.33,"your left cornea":19830.83,"your right cornea":19830.83,"your liver":56195.62,"left kidney":138815.77,"your right kidney":138815.77,"your left lung":272343.33,"your right lung":272343.33,"your heart":562340.87}
 
         i = 1
 
@@ -242,10 +321,10 @@ def main():
                 break
 
     if "0" not in BIGlist:
-       # cashDollerMoney = cashDollerMoney +((mineNmr**5)//(x**y))
+       cashDollerMoney = cashDollerMoney +((mineNmr*5)
         mineNmr += 1
-        shop()
-        organtrade()
+        shop(cashDollerMoney)
+        organtrade(organs)
 
 if __name__ == "__main__":
     main()

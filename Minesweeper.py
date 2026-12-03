@@ -1,9 +1,10 @@
 import random
-from player import Player
+from Player import Player
 import json
 class kids:
     def __init__(self,name,geneology,gender,rarity,age=0) -> float:
-        self.name=name; self.genes=geneology;self.rarity=rarity, self.age=age; self.gender=gender
+        self.name=name; self.genes=geneology;self.rarity=rarity; self.age=age; self.gender=gender
+        #disfunctinal
     def sellingTheKidsForGamblingDebts(self,cash):
         sellingTheKids=input("do you wanna sell any kids Y/N")
         if sellingTheKids=="Y":
@@ -48,7 +49,7 @@ class Olympus:
         def callChild(self,childname, childAge):
             #child age is pulled from a dict 
             childinfo=self.heraLoad[childname]
-            return kids(childname,genes,childAge)
+            return kids(childname,childinfo[0],childinfo[1],childinfo[2],childAge)
 
 
 
@@ -70,9 +71,7 @@ class wifes:
                 self.genes[newgen.lower()]=newgen
             else:
                 self.genes[newgen.lower()]=newgen.lower()
-        self.children={}
-    def givingbirth():
-    
+    def givingbirth(self,secondSet):
         childrarity=random.randint(1,100)
         if childrarity==1:
             childrarity="legendary"
@@ -93,9 +92,22 @@ class wifes:
             gender = "female"
         else:
             gender = "intersex"
-            name = input(f"name your {gender} child \n it is {childrarity}")
-
-            Olympus.Hera.newChild(kids(name,))
+        name = input(f"name your {gender} child \n it is {childrarity}")
+        newgenes={}
+        for i in range(0,25):
+            randgenWife=random.randint(1-2)
+            randgenPlayer=random.randint(1-2)
+            if randgenPlayer==1:
+                if randgenWife==1:
+                    newgenes[self.genes.values()[i]]=secondSet.values()[i]
+                if randgenWife==1:
+                    newgenes[self.genes.keys()[i]]=secondSet.values()[i]
+            if randgenPlayer==2:
+                if randgenWife==1:
+                    newgenes[self.genes.values()[i]]=secondSet.keys()[i]
+                if randgenWife==1:
+                    newgenes[self.genes.keys()[i]]=secondSet.keys()[i]
+        Olympus.Hera.newChild(kids(name,newgenes,gender,childrarity))
         
 
 

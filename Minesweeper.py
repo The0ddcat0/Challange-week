@@ -243,100 +243,72 @@ bigCLICKS = 1
 bigClickSize = 2
 
 def main():
-    playing=True
+    playing = True
+
     while playing:
-        childrenAges={}
         BIGlist = []
         mines = []
         carCounter = 1
         lineCounter = 1
-        mineNmr = 3
-        organs = {"a pint of blood":297.46,"a second pint of blood":297.46,"a third pint of blood":297.46,"a forth pint of blood":297.46,"a fifth pint of blood":297.46,"a sixth pint of blood":297.46,"a seventh pint of blood":297.46,"a eighth pint of blood":297.46,"a nineth pint of blood":297.46," your last pint of blood":297.46," your ligaments":4758.62,"your bones":4758.62,"64,516 dm of your skin":7932.33,"most of your skin":7932.33,"the last of your skin":7932.33,"your left cornea":19830.83,"your right cornea":19830.83,"your liver":56195.62,"left kidney":138815.77,"your right kidney":138815.77,"your left lung":272343.33,"your right lung":272343.33,"your heart":562340.87}
+        frame_size = {"S": 3, "M": 5, "L": 10}
 
         i = 1
 
-#amound of mines
-        if True:
-            x = input("Width: ")
-            y = input("Height: ")
-            x = int(x)
-            y = int(y)
-#           totalSize = x * y
-            mines = make_mines(mineNmr, x, y)
-            print("To end game type: end")
+#amound of mines and frame
+        print("S = 3:3, M = 5:5, L= 10:10")
+        frame = input("Set the frame size: S/M/L\n")
+        mineNmr = digit_check(input("Ampint of mines"))
+        x = frame_size[frame]; y = frame_size[frame]
+#        totalSize = x * y
+        mines = make_mines(mineNmr, x, y)
+        print("To end game type: end")
         
 #creates field        
-            while lineCounter <= y:
-                if carCounter >= x:
-                    carCounter = 0
-                    lineCounter = lineCounter + 1
-                BIGlist.append("0")
-                carCounter = carCounter + 1
-                #print(carCounter)
-        while "0" in BIGlist:
-            lineCounter = 0
-            while lineCounter <= int(y):
-                print(BIGlist[x * lineCounter: x + (x * lineCounter)])
-                lineCounter += 1  
-            #print(BIGlist)
-            while True:
-                guess = input("Guess a coordinate x y: ")
-                if guess_validation(guess):
-                    break
+        while lineCounter <= y:
+            if carCounter >= x:
+                carCounter = 0
+                lineCounter = lineCounter + 1
+            BIGlist.append("0")
+            carCounter = carCounter + 1
+            #print(carCounter)
+    while "0" in BIGlist:
+        lineCounter = 0
+        while lineCounter <= y:
+            print(BIGlist[x * lineCounter: x + (x * lineCounter)])
+            lineCounter += 1  
+        #print(BIGlist)
+            
+        while True:
+            guess = input("Guess a coordinate x y: ")
+            if guess_validation(guess):
+                break
 
 #guessing and stuff
-            while guess == "flag":
-                lineCounter = 0
-                while lineCounter <= int(y):    
-                    print(BIGlist[x * lineCounter: x + (x * lineCounter)])
-                    lineCounter += 1
-                while True:
-                    flag = input("Choose a flag cordinate x y: ")
-                    if guess_validation(flag):
-                        break
+        guessX, guessY = guess.split(" ")
+        trueGuess = (int(guessX) - 1) + (int(guessY) - 1) * x
 
+        if trueGuess < 0 or trueGuess >= len(BIGlist):
+            print("this isnt in the frame")
+        else:
+            if trueGuess in mines:
+                restart = input("You exploded do wish to play again?\n yes/no/shop\n")
+                if restart == "no":
+                    playing = False
+                    break
 
-                if flag == "guess":
-                    while True:
-                        guess = input("Guess a coordinate x y: ")
-                        if guess_validation(guess):
-                            break
-
-                if guess_validation(flag):
-                    flagX, flagY = flag.split(" ")
-                    trueFlag = (int(flagX) - 1) + (int(flagY) - 1) * x
-                    if 0 <= trueFlag < len(BIGlist):
-                        BIGlist[trueFlag] = "F"
-            
-            if guess == "end":
-                playing = False
-                break
-
-            guessX, guessY = guess.split(" ")
-            trueGuess = (int(guessX) - 1) + (int(guessY) - 1) * x
-
-            if trueGuess < 0 or trueGuess >= len(BIGlist):
-                print("this isnt in the frame")
             else:
-                if trueGuess in mines:
-                    restart = input("You exploded do wish to play again?\n yes/no \n")
-                    if restart == "no":
-                        playing = False
-                        break
+                print("you live")
+                BIGlist[trueGuess] = "~"
 
-                else:
-                    print("you live")
-                    BIGlist[trueGuess] = "~"
+        if guess == "end":
+            playing = False
+            break
 
-            if guess == "end":
-                playing = False
-                break
-
-    if "0" not in BIGlist:
-       cashDollerMoney = cashDollerMoney +((mineNmr*5)
+    if "0" not in BIGlist or restart == "shop":
+       # cashDollerMoney = cashDollerMoney +(mineNmr*5)
         mineNmr += 1
-        shop(cashDollerMoney)
-        organtrade(organs)
+        shop()
+        organtrade()
 
 if __name__ == "__main__":
     main()

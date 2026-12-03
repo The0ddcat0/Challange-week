@@ -5,22 +5,19 @@ class kids:
     def __init__(self,name,geneology,gender,rarity,age=0) -> float:
         self.name=name; self.genes=geneology;self.rarity=rarity; self.age=age; self.gender=gender
         #disfunctinal
-    def sellingTheKidsForGamblingDebts(self,cash):
-        sellingTheKids=input("do you wanna sell any kids Y/N")
-        if sellingTheKids=="Y":
-            for i in pedegry.keys():
-                ForGamblingDebts=input(f"do you want to sell {self.name} Y/N")
-            if ForGamblingDebts=="Y":
-                pedegry.pop(i)
-                return cashDollerMoney+babyPrices
-def timePassesEverSlowly():
-    global pregoLength,pedegry
-    for i in pregoLength:
-        pregoLength[i] += 1
-    for i in pedegry:
-        pedegry[i] += 1
-        if pedegry[i].values() % 12 == 0:
-            print (f"your child {pedegry[i].keys()} turned {pedegry[i].keys()/12} years old today but you missed their birthday because you were sweeping mines.good job, keep going")
+    def sellingTheKidsForGamblingDebts(self,cash,sellprice) -> float:
+        if self.rarity=="mythic":
+            return cash+sellprice*0.5
+        elif self.rarity=="legendary":
+            return cash+sellprice*0.75
+        elif self.rarity=="epic":
+            return cash+sellprice*0.85
+        elif self.rarity=="rare":
+            return cash+sellprice*0,95
+        elif self.rarity=="uncommon":
+            return cash+sellprice
+        else:
+            return cash+sellprice*1.2
 
 
 class Olympus:
@@ -31,6 +28,9 @@ class Olympus:
         #logs your and your childrens death
         def __init__(self):
             self.hadesFileTXT=open("hades.txt","a")
+        def deathOfChildOrWife(self,person):
+            self.hadesFileTXT+=f"\n{person.name} died"
+            Olympus.Hera.removeChild(person)
     class Dionisus:
         #logs gambling and gambling related actions
         def __init__(self):
@@ -40,18 +40,21 @@ class Olympus:
         def __init__(self,player: str):
             self.heraFileJson=open(f"hera{player}.json","a")
             self.heraLoad=json.load(self.heraFileJson)
-
+            self.player=player
         def newChild(self,child):
             newchild={child.name:(child.genes,child.gender,child.rarity)}
             json.dump(newchild,self.heraFileJson,indent=4)
             return {child.name:child.age}
-        
+
         def callChild(self,childname, childAge):
             #child age is pulled from a dict 
             childinfo=self.heraLoad[childname]
             return kids(childname,childinfo[0],childinfo[1],childinfo[2],childAge)
-
-
+        def removeChild(self,person):
+            if person in self.heraLoad:
+                self.heraLoad[person].pop()
+            with open(f"hera{self.player}.json","w"):
+                json.dump(self.heraLoad,indent=4)
 
 
 class wifes:
@@ -92,7 +95,7 @@ class wifes:
             gender = "female"
         else:
             gender = "intersex"
-        name = input(f"name your {gender} child \n it is {childrarity}")
+        name = input(f"name your {gender} child \n it is {childrarity} what do you want to name it")
         newgenes={}
         for i in range(0,25):
             randgenWife=random.randint(1-2)
@@ -109,6 +112,15 @@ class wifes:
                     newgenes[self.genes.keys()[i]]=secondSet.keys()[i]
         Olympus.Hera.newChild(kids(name,newgenes,gender,childrarity))
         
+
+def timePassesEverSlowly():
+    global pregoLength,pedegry
+    for i in pregoLength:
+        pregoLength[i] += 1
+    for i in pedegry:
+        pedegry[i] += 1
+        if pedegry[i].values() % 12 == 0:
+            print (f"your child {pedegry[i].keys()} turned {pedegry[i].keys()/12} years old today but you missed their birthday because you were sweeping mines.good job, keep going")
 
 
 def gettingYourWifePregnant():

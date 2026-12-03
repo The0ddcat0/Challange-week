@@ -33,9 +33,10 @@ def digit_check(a):
     work = True
     while work:
         if a.isdigit():
-            return True
-        print("Invalid input")
-        return False
+            work = False
+        else:
+            print("Invalid input")
+
 
 # def organtrade():
 #     global cashDollerMoney,organs
@@ -145,6 +146,7 @@ def main():
         frame_size = {"S": 3, "M": 5, "L": 10}
         p1 = Player(cashDollerMoney)
         p2 = Player(cashDollerMoney)
+        
         i = 1
 
 #amound of mines and frame

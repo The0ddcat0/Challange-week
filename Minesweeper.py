@@ -1,6 +1,8 @@
 import random
-from Player import Player
 import json
+from player import Player
+
+
 class kids:
     def __init__(self,name,geneology,gender,rarity,age=0) -> float:
         self.name=name; self.genes=geneology;self.rarity=rarity; self.age=age; self.gender=gender
@@ -133,13 +135,8 @@ def gettingYourWifePregnant():
                 pregnant[pregnant] = 1
 
 
-
 def shop(cash):
-    global cashDollerMoney
-    global mineNmr
-    global amountOfBombsPurchased
-    global allItems,itemPrice
-    done = "n"
+    global amountOfBombsPurchased, items, shopSize
     print("""
     (`-').-> (`-').->            _  (`-') 
     ( OO)_   (OO )__      .->    \-.(OO ) 
@@ -151,55 +148,44 @@ def shop(cash):
     `-----' `--' `--'   `-----' `--'      
         """)
     print(f" you have {cash} silly linguini dollars")
-    shop1 = random.randint(0, len(allItems) - 1)
-    shop2 = random.randint(0, len(allItems) - 1)
-    shop3 = random.randint(0, len(allItems) - 1)
-    print ('to purchase type the number infront of the item')
-    print (f"1  {allItems[shop1]}  sl$ {itemPrice[shop1]}")
-    print (f"2  {allItems[shop2]}  sl$ {itemPrice[shop2]}")
-    print (f"3  {allItems[shop3]}  sl$ {itemPrice[shop3]}")
-    print ("4  buy more mines 50$")
-    oos1 = True
-    oos2 = True
-    oos3 = True
-    while done == "N" or done == "n":
-        purchase= input()
-        if purchase == "1" and oos1:
-            cash = cash - itemPrice[shop1]
-            items = items + allItems[shop1]
-            oos1
-        if purchase == "2" and oos2:
-            cash = cash - itemPrice[shop2]
-            items=items+allItems[shop2]
-        if purchase == "3" and oos3:
-            cash = cash - itemPrice[shop3]
-            items = items + allItems[shop3]
-        if purchase == "4":
-            cash = cash - 100
-            mineNmr = mineNmr + 1
-            amountOfBombsPurchased = amountOfBombsPurchased + 1
-        done = input("are you done shoping: Y or N")
+    amountUniqueItems = random.randint(0, shopSize)
+    shopStock = {}
+    i = 0
 
-def coordinates(a):
-    if a.isdigit():
-        return True
-    print("Invalid input")
-    return False
-
-def organtrade(organs):
-    cashDollerMoney
-    if cashDollerMoney<0:
-        print("uh oh you defaulted")    
-    i=0
-    while i < len(organs) and cashDollerMoney<0:
-        if cashDollerMoney + list(organs.values())[i] >= 0:
-            print(f"the loanshark took {list(organs.keys())[i]}")
-            organs.pop(list(organs.keys())[i])
-            cashDollerMoney = cashDollerMoney + list(organs.values())[i]
+    while i < amountUniqueItems:
+        tempRandom = random.randint(0, len(items["unicum"]))
+        shopStock[i] = items["unicum"](list(items["unicum"])[tempRandom])
+        items["unicum"].pop(list [items["unicum"]] [tempRandom])
         i+=1
+    while i + amountUniqueItems <= shopSize:
+        tempRandom = random.randint(0, len(items["nonunicum"]))
+        shopStock[i] = items["nonunicum"][(list(items["nonunicum"].keys()))][tempRandom]
+        i += 1
+    print(shopStock)
+
+
+def digit_check(a):
+    while not a.isdigit():
+        print("Invalid input")
+        a = input("enter valid digit: ")
+    return int(a)
+
+
+# def organtrade(organs):
+#     cashDollerMoney
+#     if cashDollerMoney<0:
+#         print("uh oh you defaulted")    
+#     i=0
+#     while i < len(organs) and cashDollerMoney<0:
+#         if cashDollerMoney + list(organs.values())[i] >= 0:
+#             print(f"the loanshark took {list(organs.keys())[i]}")
+#             organs.pop(list(organs.keys())[i])
+#             cashDollerMoney = cashDollerMoney + list(organs.values())[i]
+#         i+=1
+
 
 def mortis():
-    global deathCounter,cashDollerMoney,pedegry
+    global deathCounter, cashDollerMoney, pedegry
     if deathCounter <= 0:
         print("you died l bozo")
     if len(pedegry) > 0:
@@ -223,6 +209,7 @@ def mortis():
                     pedegry.pop(i)
                     cashDollerMoney += babyPrices
 
+
 def make_mines(mineNmr, x, y):
     mines = []
     i = 0
@@ -232,6 +219,7 @@ def make_mines(mineNmr, x, y):
         mines.insert(0, randMine)
         i += 1    
     return mines
+
 
 def guess_validation(a):
     if a == "flag" or a == "end" or a == "guess":
@@ -246,16 +234,21 @@ def guess_validation(a):
 
 babyPrices=20000
 amountOfBombsPurchased = 0
-items = []
-allItems = ["a","b","c","d"]
-itemPrice = [1,2,3,4]
-mineNmr = 3
-cashDollerMoney = 0 
+items = {}
+allitems = {"a":1, "b":2, "c":3,"d":4}
+mineNmr = 3 
 bigCLICKS = 1
 bigClickSize = 2
 
 def main():
     playing = True
+    cashDollerMoney = 0
+    p1 = Player(cashDollerMoney)
+    p2 = Player(cashDollerMoney)
+
+    multiplayer = input("1 or 2 players: ")
+    if multiplayer == "1":
+        p2.alive = False
 
     while playing:
         BIGlist = []
@@ -263,11 +256,13 @@ def main():
         carCounter = 1
         lineCounter = 1
         frame_size = {"S": 3, "M": 5, "L": 10}
-
         i = 1
 
+        p1.alive = True
+        p2.alive = (multiplayer == "2")
+
 #amound of mines and frame
-        print("S = 3:3, M = 5:5, L= 10:10")
+        print("S = 3:3, M = 5:5, L = 10:10")
         frame = input("Set the frame size: S/M/L\n")
         mineNmr = digit_check(input("Ampint of mines"))
         x = frame_size[frame]; y = frame_size[frame]
@@ -283,17 +278,33 @@ def main():
             BIGlist.append("0")
             carCounter = carCounter + 1
             #print(carCounter)
-    while "0" in BIGlist:
+    while "0" in BIGlist.count("0") > len(mines) and (p1.alive or p2.alive):
         lineCounter = 0
         while lineCounter <= y:
             print(BIGlist[x * lineCounter: x + (x * lineCounter)])
             lineCounter += 1  
         #print(BIGlist)
-            
+
+        if i % 2 == 1 and p1.alive:
+            current_player = p1
+            player = "player 1"
+        elif p2.alive:
+            current_player = p2
+            player = "player 2"
+        else:
+            current_player = p1
+            player = "player 1"
+
+        print(f"Its {player} turn")
+ 
         while True:
             guess = input("Guess a coordinate x y: ")
-            if guess_validation(guess):
+            if guess == "end" or guess_validation(guess):
                 break
+
+        if guess == "end":
+            playing = False
+            break
 
 #guessing and stuff
         guessX, guessY = guess.split(" ")
@@ -303,24 +314,34 @@ def main():
             print("this isnt in the frame")
         else:
             if trueGuess in mines:
-                restart = input("You exploded do wish to play again?\n yes/no/shop\n")
-                if restart == "no":
-                    playing = False
-                    break
+                print(f"{player} went boom")
+                current_player.alive = False
 
+                if multiplayer == "2" and (p1.alive or p2.alive):
+                    w = "player 1" if p1.alive else "player 2"
+                    print(f"{w} didnt die and wins")
+                    restart = input("You exploded do wish to play again?\n yes/no/shop\n")
+                    if restart == "no":
+                        playing = False
+                        break
             else:
                 print("you live")
                 BIGlist[trueGuess] = "~"
+                i += 1
 
-        if guess == "end":
-            playing = False
+        if not playing:
             break
 
-    if "0" not in BIGlist or restart == "shop":
+    if BIGlist.count(0) == len(mines) or restart == "shop" or (not p1.alive and not p2.alive):
+        if not p1.alive and not p2.alive:
+            print("everyone died and got send to shop to recover")
        # cashDollerMoney = cashDollerMoney +(mineNmr*5)
         mineNmr += 1
-        shop()
-        organtrade()
+        shop(p1)
+        p1.organtrade()
+        if multiplayer == "2":
+            shop(p2)
+            p2.organtrade()
 
 if __name__ == "__main__":
     main()

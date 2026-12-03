@@ -143,7 +143,8 @@ def main():
         carCounter = 1
         lineCounter = 1
         frame_size = {"S": 3, "M": 5, "L": 10}
-
+        p1 = Player(cashDollerMoney)
+        p2 = Player(cashDollerMoney)
         i = 1
 
 #amound of mines and frame
@@ -196,11 +197,12 @@ def main():
             playing = False
             break
 
-    if "0" not in BIGlist or restart == "shop":
+    if "0" not in BIGlist:
        # cashDollerMoney = cashDollerMoney +(mineNmr*5)
         mineNmr += 1
         shop()
         organtrade()
+        
 
 if __name__ == "__main__":
     main()
